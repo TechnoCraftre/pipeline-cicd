@@ -64,8 +64,6 @@ cicd-pipeline-demo/
 │   └── index.js                  # server entrypoint
 ├── tests/
 │   └── app.test.js               # Jest + Supertest tests
-├── docs/
-│   └── architecture.svg          # architecture diagram
 ├── Dockerfile                    # multi-stage, non-root image
 ├── docker-compose.yml            # local container run
 ├── .eslintrc.json
