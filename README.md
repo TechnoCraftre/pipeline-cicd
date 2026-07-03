@@ -2,11 +2,9 @@
 
 A small, fully working Node.js/Express API wired up to a complete **GitHub Actions CI/CD pipeline**: lint → test (matrix) → Docker build & push → gated deploy. Built as a clean, ready-to-run reference for setting up real-world CI/CD on GitHub.
 
-![CI/CD Pipeline](https://github.com/OWNER/REPO/actions/workflows/ci-cd.yml/badge.svg)
-
 ## What it does
 
-- Exposes a tiny REST API (`/health`, `/`, `/api/add`) — just enough surface area to demonstrate a real pipeline without unnecessary complexity.
+- Exposes a tiny REST API (`/health`, `/`, `/api/add`) — just enough surface area to demonstrate a production pipeline.
 - On every **push / pull request**, GitHub Actions automatically:
   1. **Lints** the code with ESLint
   2. **Tests** it with Jest + Supertest across Node 18 / 20 / 22 (matrix build), and uploads a coverage report
@@ -26,9 +24,6 @@ A small, fully working Node.js/Express API wired up to a complete **GitHub Actio
 | Registry          | GitHub Container Registry (GHCR)              |
 | Deployment gate   | GitHub Environments (manual approval support) |
 
-## Architecture
-
-![Architecture diagram](docs/architecture.svg)
 
 ```
 Developer ──push/PR──▶ GitHub Repo (main)
@@ -56,7 +51,8 @@ Developer ──push/PR──▶ GitHub Repo (main)
                   Production host / cluster
 ```
 
-Each stage depends on the previous one succeeding (`needs:` in the workflow), so a broken build never reaches production. See [`docs/architecture.svg`](docs/architecture.svg) for the full diagram with notes.
+Each stage depends on the previous one succeeding (`needs:` in the workflow), so a broken build never reaches production. 
+
 
 ## Project structure
 
