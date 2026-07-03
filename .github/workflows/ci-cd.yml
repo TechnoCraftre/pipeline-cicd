@@ -81,8 +81,11 @@ jobs:
       contents: read
       packages: write
     outputs:
-      image-tag: ${{ steps.meta.outputs.tags }}
-    steps:
+      image-tag: ${{ steps.vars.outputs.image }} 
+    -name: Set single canonical image tag output
+    id: vars
+    run: |
+      echo "image=${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:sha-$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
       - name: Checkout code
         uses: actions/checkout@v4
 
@@ -128,8 +131,7 @@ jobs:
       name: production
     steps:
       - name: Deploy new image
+        env:
+          IMAGE_TAG: ${{ needs.build-and-push.outputs.image-tag }}
         run: |
-          echo "Deploying image: ${{ needs.build-and-push.outputs.image-tag }}"
-          echo "Replace this step with your real deploy: SSH, kubectl, ECS, Render, Fly.io, etc."
-          # Example (kubectl):
-          # kubectl set image deployment/api api=${{ needs.build-and-push.outputs.image-tag }}
+          echo "Deploying image: ${IMAGE_TAG}"
